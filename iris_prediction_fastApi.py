@@ -23,3 +23,20 @@ class ChurnFeatures(BaseModel):
 def read_root():
     return {"message": "Welcome to the Churn Prediction API"}
 
+@app.post('/predict')
+def predict(data: ChurnFeatures):
+    df = pd.DataFrame([{
+        "Age": data.Age,
+        "Gender": data.Gender,
+        "Tenure": data.Tenure,
+        "UsageFrequency": data.UsageFrequency,
+        "SupportCalls": data.SupportCalls,
+        "PaymentDelay": data.PaymentDelay,
+        "SubscriptionType": data.SubscriptionType,
+        "ContractLength": data.ContractLength,
+        "TotalSpend": data.TotalSpend,
+        "LastInteraction": data.LastInteraction
+    }])
+    prediction = model.predict(df)
+    result = "Churn" if prediction[0] == 1 else "Not Churn"
+    return {'prediction': int(prediction[0]), 'label': result}
