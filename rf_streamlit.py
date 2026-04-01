@@ -26,4 +26,10 @@ def main():
         result = make_prediction(features)
         st.success(f'Prediction: {result}')
 
+def make_prediction(features):
+    response = requests.post("http://127.0.0.1:8000/predict", json=features)
+    data = response.json()
+    return data["label"]
 
+if __name__ == '__main__':
+    main()
