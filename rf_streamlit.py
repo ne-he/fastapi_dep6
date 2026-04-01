@@ -15,4 +15,15 @@ def main():
     TotalSpend = st.number_input('Total Spend', min_value=0.0, max_value=10000.0, value=500.0)
     LastInteraction = st.number_input('Last Interaction (days ago)', min_value=0.0, max_value=100.0, value=10.0)
 
+    if st.button('Predict Churn'):
+        features = {
+            "Age": Age, "Gender": Gender, "Tenure": Tenure,
+            "UsageFrequency": UsageFrequency, "SupportCalls": SupportCalls,
+            "PaymentDelay": PaymentDelay, "SubscriptionType": SubscriptionType,
+            "ContractLength": ContractLength, "TotalSpend": TotalSpend,
+            "LastInteraction": LastInteraction
+        }
+        result = make_prediction(features)
+        st.success(f'Prediction: {result}')
+
 
